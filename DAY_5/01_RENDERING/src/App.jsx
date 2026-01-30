@@ -4,8 +4,8 @@ export default function App() {
   const [todos, setTodos] = useState(() => {
     const saved = localStorage.getItem("todos")
     return saved ? JSON.parse(saved) : [
-      { id: 1, title: "Learn JS", completed: false },
-      { id: 2, title: "Build Todo", completed: true }
+      { id: 1, title: "Welcome", completed: false },
+      { id: 2, title: "Create Todo", completed: true }
     ]
   })
 
@@ -23,8 +23,8 @@ export default function App() {
   const filteredTodos = todos.filter(todo => {
     const matchesFilter =
       filter === "completed" ? todo.completed :
-      filter === "pending" ? !todo.completed :
-      true
+        filter === "pending" ? !todo.completed :
+          true
 
     const matchesSearch = todo.title.toLowerCase().includes(search.toLowerCase())
 
@@ -32,7 +32,7 @@ export default function App() {
   })
 
   const addTodo = () => {
-    if(text)
+    if (text)
       setTodos(prev => [...prev, { id: Date.now(), title: text, completed: false }])
     setText("")
   }
